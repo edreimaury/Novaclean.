@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaClean - Tienda Online</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:#f4f7fb;
+    color:#1f2937;
+}
+
+/* ===== HEADER ===== */
+.header{
+    background:#ffffff;
+    padding:15px 30px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    box-shadow:0 2px 15px rgba(0,0,0,.08);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:700;
+    color:#1e40af;
+}
+
+.logo span{
+    color:#16a34a;
+}
+
+.buscador{
+    flex:1;
+    display:flex;
+}
+
+.buscador input{
+    width:100%;
+    padding:12px 18px;
+    border:2px solid #dbe4f0;
+    border-radius:14px;
+    font-size:15px;
+    outline:none;
+}
+
+.buscador input:focus{
+    border-color:#2563eb;
+}
+
+.carrito{
+    background:#2563eb;
+    color:#fff;
+    padding:12px 18px;
+    border-radius:14px;
+    font-weight:600;
+    min-width:130px;
+    text-align:center;
+}
+
+/* ===== BANNER ===== */
+.banner{
+    width:100%;
+    height:260px;
+    overflow:hidden;
+    box-shadow:0 6px 20px rgba(0,0,0,.12);
+}
+
+.banner img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+/* ===== CATEGORÍAS ===== */
+.categorias{
+    display:flex;
+    gap:12px;
+    padding:20px 30px;
+    flex-wrap:wrap;
+}
+
+.cat{
+    background:#fff;
+    border:1px solid #dbe4f0;
+    padding:10px 18px;
+    border-radius:999px;
+    font-weight:500;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.cat:hover{
+    background:#2563eb;
+    color:#fff;
+    border-color:#2563eb;
+}
+
+/* ===== LAYOUT ===== */
+.layout{
+    display:grid;
+    grid-template-columns: 1fr 340px;
+    gap:24px;
+    padding:0 30px 30px;
+}
+
+/* ===== PRODUCTOS ===== */
+.productos{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#fff;
+    border-radius:20px;
+    padding:16px;
+    box-shadow:0 8px 25px rgba(15,23,42,.08);
+    transition:transform .2s ease, box-shadow .2s ease;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 14px 30px rgba(15,23,42,.12);
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:14px;
+    margin-bottom:12px;
+}
+
+.card h3{
+    font-size:18px;
+    margin-bottom:6px;
+}
+
+.precio{
+    color:#16a34a;
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:12px;
+}
+
+.card button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:#2563eb;
+    color:#fff;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.card button:hover{
+    background:#1d4ed8;
+}
+
+/* ===== PANEL CLIENTE ===== */
+.panel{
+    background:#ffffffee;
+    backdrop-filter:blur(6px);
+    border:1px solid #dbe4f0;
+    border-radius:22px;
+    padding:22px;
+    box-shadow:0 10px 30px rgba(15,23,42,.08);
+    position:sticky;
+    top:96px;
+    height:fit-content;
+}
+
+.panel h2{
+    margin-bottom:16px;
+    color:#1e40af;
+}
+
+.panel input,
+.panel textarea{
+    width:100%;
+    padding:12px 14px;
+    margin-bottom:12px;
+    border:1px solid #cbd5e1;
+    border-radius:12px;
+    font-size:14px;
+}
+
+.panel textarea{
+    min-height:90px;
+    resize:vertical;
+}
+
+.total{
+    background:#eff6ff;
+    border:1px solid #bfdbfe;
+    padding:14px;
+    border-radius:14px;
+    margin:14px 0;
+    font-weight:700;
+    font-size:20px;
+    color:#1e3a8a;
+}
+
+.qr{
+    text-align:center;
+    margin:18px 0;
+}
+
+.qr img{
+    width:220px;
+    border-radius:16px;
+    border:3px solid #dbe4f0;
+    background:#fff;
+    padding:8px;
+}
+
+.subir{
+    margin:14px 0;
+}
+
+.finalizar{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    background:#16a34a;
+    color:#fff;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.finalizar:hover{
+    background:#15803d;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px){
+
+    .header{
+        flex-wrap:wrap;
+    }
+
+    .layout{
+        grid-template-columns:1fr;
+        padding:0 16px 24px;
+    }
+
+    .panel{
+        position:relative;
+        top:auto;
+    }
+
+    .banner{
+        height:180px;
+    }
+
+    .categorias{
+        padding:16px;
+    }
+}
+</style>
+</head>
+<body>
+<!--  -->
+    <div id="carrito">
+
+    <div class="cabeceraCarrito">
+
+        <h2>Mi carrito</h2>
+
+        <button onclick="cerrarCarrito()">✖</button>
+
+    </div>
+
+    <div id="listaCarrito"></div>
+
+    <h3 id="total">
+        Total: Bs.0
+    </h3>
+
+</div>
+
+<!-- HEADER -->
+<header class="header">
+
+    <div class="logo">NOVA<span>CLEAN</span></div>
+
+    <div class="buscador">
+        <input type="text" placeholder="Buscar productos de aseo...">
+    </div>
+
+    <div class="carrito" onclick="abrirCarrito()">
+🛒 Carrito (<span id="contadorCarrito">0</span>)
+</div>
+
+</header>
+
+<!-- BANNER -->
+<section class="banner">
+    <img src="banner.png" alt="NovaClean">
+</section>
+
+<!-- CATEGORÍAS -->
+<section class="categorias">
+
+    <div class="cat">🧴 Productos de Aseo</div>
+    <!-- <p>
+    <div class="cat">🧼 Jabones</div>
+    <div class="cat">🧽 Limpieza</div>
+    <div class="cat">🧴 Desinfectantes</div>
+    <div class="cat">🚿 Baño</div>
+    <div class="cat">🏠 Hogar</div>
+    </p> -->
+
+</section>
+
+<!-- CONTENIDO -->
+<div class="layout">
+
+    <!-- PRODUCTOS -->
+    <section class="productos">
+
+ <!-- Lavandina -->
+        <div class="card">
+            <img src="lavandina.webp" alt="Lavandina">
+            <h3>Lavandina 4L x3und</h3>
+            <div class="precio">Bs. 86</div>
+            <button onclick="agregarCarrito('Lavandina 4L x3und',86)">
+Agregar al carrito
+</button>
+        </div>
+
+     <!-- jardin -->
+
+        <div class="card">
+            <img src="jardin.webp" alt="Limpia pisos">
+            <h3>Limpia pisos 4L x3und</h3>
+            <div class="precio">Bs. 110</div>
+            <button onclick="agregarCarrito('Limpia pisos 4L x3und',110)">
+Agregar al carrito
+</button>
+        </div>
+
+     <!-- borita-->
+
+        <div class="card">
+            <img src="borita.webp" alt="Suavizante">
+            <h3>Suavizante Borita 4L x3 und</h3>
+            <div class="precio">Bs. 133</div>
+            <button onclick="agregarCarrito('Suavizante Borita 4L x3 und',133)">
+Agregar al carrito
+</button>
+        </div>
+
+ <!--fer -->
+
+        <div class="card">
+            <img src="fer.jpeg" alt="Detergente">
+            <h3>Detergente Fer Brillante 5K x3und</h3>
+            <div class="precio">Bs. 265</div>
+            <button onclick="agregarCarrito('Detergente Fer Brillante 5K x3und',265)">
+Agregar al carrito
+</button>
+        </div>
+<!-- todo brillo-->
+
+        <div class="card">
+            <img src="todo brillo.webp" alt="Detergente">
+            <h3>Detergente TodoBrillo 4.8K </h3>
+            <div class="precio">Bs. 95</div>
+            <button onclick="agregarCarrito('Detergente TodoBrillo 4.8K',95)">
+Agregar al carrito
+</button>
+        </div>
+        <!--skip -->
+
+        <div class="card">
+            <img src="skip.avif" alt="Detergente líquido">
+            <h3>Detergente líquido Skip 4L x4und</h3>
+            <div class="precio">Bs. 135</div>
+            <button onclick="agregarCarrito('Detergente líquido Skip 4L x4und',135)">
+Agregar al carrito
+</button>
+        </div>
+        <!--Jabón rexona -->
+
+        <div class="card">
+            <img src="jabonrexona.jpeg" alt="Jabón">
+            <h3>Jabón Rexona x12und</h3>
+            <div class="precio">Bs. 70</div>
+            <button onclick="agregarCarrito('Jabón Rexona x12und',70)">
+Agregar al carrito
+</button>
+        </div>
+        <!--Jabón lux -->
+
+        <div class="card">
+            <img src="lux.webp" alt="Jabón">
+            <h3>Jabón Lux x12und</h3>
+            <div class="precio">Bs. 70</div>
+            <button onclick="agregarCarrito('Jabón Lux x12und',70)">
+Agregar al carrito
+</button>
+        </div>
+        <!-- Talco Rexona-->
+
+        <div class="card">
+            <img src="talco.webp" alt="Talco ">
+            <h3>Talco Rexona x12und</h3>
+            <div class="precio">Bs. 310</div>
+            <button onclick="agregarCarrito('Talco Rexona x12und',310)">
+Agregar al carrito
+</button>
+        </div>
+
+
+    </section>
+
+    <!-- PANEL CLIENTE -->
+    <aside class="panel">
+<h3>¡REALIZA TU PEDIDO AHORA!</h3>
+<h3></h3>
+<h3>Datos personales del cliente</h3>
+
+        <input
+        type="text"
+        id="nombreInput"
+        placeholder="Nombre y apellido">
+
+        <input
+        type="text"
+        id="Celular"
+        placeholder="Telefono/Celular">
+
+        <input
+        type="text"
+        id="direccion"
+        placeholder="Dirección del domicilio">
+
+        <input
+        type="text"
+        id="Ciudad"
+        placeholder="Ciudad">
+
+    <button class="finalizar" onclick="enviarWhatsApp()">
+📲 Finalizar pedido por WhatsApp
+</button>
+
+     <!-- JavaScript -->
+
+      <script>
+
+let carrito = [];
+
+
+/* AGREGAR PRODUCTO */
+function agregarCarrito(nombre, precio){
+
+    let productoExistente = carrito.find(
+        producto => producto.nombre === nombre
+    );
+
+
+    if(productoExistente){
+
+        productoExistente.cantidad++;
+
+    }else{
+
+        carrito.push({
+            nombre:nombre,
+            precio:precio,
+            cantidad:1
+        });
+
+    }
+
+
+    actualizarCarrito();
+
+}
+
+
+
+/* ACTUALIZAR CARRITO */
+
+function actualizarCarrito(){
+
+    let lista = document.getElementById("listaCarrito");
+
+    lista.innerHTML="";
+
+
+    let total = 0;
+
+
+    carrito.forEach((producto,index)=>{
+
+
+        total += producto.precio * producto.cantidad;
+
+
+        lista.innerHTML += `
+
+        <div class="productoCarrito">
+
+            <p>
+            <b>${producto.nombre}</b>
+            </p>
+
+            <p>
+            Bs.${producto.precio} x ${producto.cantidad}
+            </p>
+
+
+            <button onclick="restarProducto(${index})">
+            - (Disminuir und)
+            </button>
+
+
+            <button onclick="sumarProducto(${index})">
+            + (Aumentar und)
+            </button>
+
+
+            <button onclick="eliminarProducto(${index})">
+            🗑 (Eliminar)
+            </button>
+
+
+        </div>
+
+        <hr>
+
+        `;
+
+
+    });
+
+
+
+    document.getElementById("total").innerHTML =
+    "Total: Bs."+total;
+
+
+
+    document.getElementById("contadorCarrito").textContent =
+    carrito.reduce((total,producto)=> total + producto.cantidad,0);
+
+
+
+}
+
+
+
+/* SUMAR */
+
+function sumarProducto(index){
+
+    carrito[index].cantidad++;
+
+    actualizarCarrito();
+
+}
+
+
+
+/* RESTAR */
+
+function restarProducto(index){
+
+
+    if(carrito[index].cantidad > 1){
+
+        carrito[index].cantidad--;
+
+    }else{
+
+        carrito.splice(index,1);
+
+    }
+
+
+    actualizarCarrito();
+
+}
+
+
+
+/* ELIMINAR */
+
+function eliminarProducto(index){
+
+    carrito.splice(index,1);
+
+    actualizarCarrito();
+
+}
+
+
+
+/* ABRIR CARRITO */
+
+function abrirCarrito(){
+
+    document.getElementById("carrito").style.right="0";
+
+}
+
+
+
+/* CERRAR CARRITO */
+
+function cerrarCarrito(){
+
+    document.getElementById("carrito").style.right="-420px";
+
+}
+
+function enviarWhatsApp(){
+
+
+let nombre = document.getElementById("nombreInput").value;
+
+let celular = document.getElementById("Celular").value;
+
+let direccion = document.getElementById("direccion").value;
+
+
+
+if(nombre=="" || celular=="" || direccion==""){
+
+alert("Por favor complete todos los datos del cliente");
+
+return;
+
+}
+
+
+
+if(carrito.length==0){
+
+alert("El carrito está vacío");
+
+return;
+
+}
+
+
+
+let mensaje = 
+`*NUEVO PEDIDO NOVACLEAN*%0A%0A`;
+
+
+
+mensaje += 
+`👤 Cliente: ${nombre}%0A`;
+
+mensaje += 
+`📱 Celular: ${celular}%0A`;
+
+mensaje += 
+`📍 Dirección: ${direccion}%0A%0A`;
+
+mensaje += 
+`📍Ciudad: ${Ciudad}%0A`;
+
+
+
+mensaje += 
+`🛒 *Productos:*%0A`;
+
+
+
+let total=0;
+
+
+
+carrito.forEach(producto=>{
+
+
+let subtotal = producto.precio * producto.cantidad;
+
+
+mensaje += 
+`▪ ${producto.nombre} x${producto.cantidad} - Bs.${subtotal}%0A`;
+
+
+total += subtotal;
+
+
+});
+
+
+
+mensaje += `%0A💰 *Total: Bs.${total}*`;
+
+
+
+let numero="73461949";
+
+
+
+let url=
+"https://wa.me/"+numero+"?text="+mensaje;
+
+
+
+window.open(url,"_blank");
+
+
+}
+
+
+</script>
+

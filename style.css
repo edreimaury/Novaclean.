@@ -1,0 +1,54 @@
+/* ===== CARRITO LATERAL ===== */
+
+#carrito{
+    position:fixed;
+    top:0;
+    right:-420px;
+    width:380px;
+    height:100vh;
+    background:white;
+    z-index:2000;
+    box-shadow:-5px 0 25px rgba(0,0,0,.2);
+    padding:20px;
+    transition:.3s;
+    overflow-y:auto;
+}
+
+.cabeceraCarrito{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #ddd;
+    padding-bottom:15px;
+}
+
+.cabeceraCarrito button{
+    border:none;
+    background:#ef4444;
+    color:white;
+    border-radius:50%;
+    width:35px;
+    height:35px;
+    cursor:pointer;
+}
+
+.productoCarrito{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 0;
+    border-bottom:1px solid #eee;
+}
+
+.productoCarrito button{
+    border:none;
+    background:#2563eb;
+    color:white;
+    padding:5px 10px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.eliminar{
+    background:#dc2626!important;
+}
